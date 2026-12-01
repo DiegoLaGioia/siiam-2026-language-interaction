@@ -1,0 +1,21 @@
+model,language,condition,estimate,ci_low,ci_high
+Claude Sonnet 3.7,FR,local,8.3333,3.8596,12.8947
+Claude Sonnet 3.7,FR,english,2.8947,-1.6667,7.6316
+Claude Sonnet 3.7,IT,local,5.1754,-0.3509,10.7018
+Claude Sonnet 3.7,IT,english,1.3158,-3.7719,6.4912
+DeepSeek V3,FR,local,4.2105,-1.5789,10.0877
+DeepSeek V3,FR,english,3.6842,-2.1053,9.8246
+DeepSeek V3,IT,local,-2.4561,-7.9825,3.1579
+DeepSeek V3,IT,english,-2.3684,-7.1930,2.4561
+GPT-4o,FR,local,-1.1404,-4.7368,2.3684
+GPT-4o,FR,english,-0.5263,-4.6491,3.5965
+GPT-4o,IT,local,-6.8421,-11.4912,-2.7193
+GPT-4o,IT,english,-4.0351,-8.5088,0.0877
+Llama 3.1 405B,FR,local,-27.9825,-35.2632,-20.7018
+Llama 3.1 405B,FR,english,-2.5439,-7.8947,2.6316
+Llama 3.1 405B,IT,local,-12.6316,-19.9123,-5.3509
+Llama 3.1 405B,IT,english,-6.8421,-13.5965,-0.1754
+Llama 3.3 70B,FR,local,-0.8772,-7.5439,5.8772
+Llama 3.3 70B,FR,english,-0.6140,-7.1930,5.8772
+Llama 3.3 70B,IT,local,-48.7719,-56.9298,-40.5263
+Llama 3.3 70B,IT,english,-7.8070,-15.0877,-0.7018

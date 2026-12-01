@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it as below, together with the primary data sources."
+title: "Instruction language and accuracy gaps in multilingual medical questions: code for a SIIAM 2026 poster"
+type: software
+version: 3.0.0
+license: MIT
+authors:
+  - family-names: La Gioia
+    given-names: Diego
+    affiliation: University of Pisa
+repository-code: "https://github.com/DiegoLaGioia/siiam-2026-language-interaction"
+references:
+  - type: article
+    title: "Performance Evaluation of Large Language Models in Multilingual Medical Multiple-Choice Questions: Mixed Methods Study"
+    authors:
+      - family-names: Strasser
+        given-names: Livia Maria
+      - family-names: Anschuetz
+        given-names: Wilma
+      - family-names: Dennstädt
+        given-names: Fabio
+      - family-names: Hastings
+        given-names: Janna
+    journal: "JMIR Medical Education"
+    volume: 12
+    year: 2026
+    doi: 10.2196/81399
+  - type: article
+    title: "Multilingual Medical Reasoning for Question Answering with Large Language Models"
+    authors:
+      - family-names: Ferrazzi
+        given-names: Pietro
+      - family-names: Soroa
+        given-names: Aitor
+      - family-names: Agerri
+        given-names: Rodrigo
+    year: 2026
+    url: "https://arxiv.org/abs/2512.05658v2"
+    notes: "Tables 2, 4 and C.9"

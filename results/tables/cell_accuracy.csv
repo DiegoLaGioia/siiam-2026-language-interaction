@@ -1,0 +1,31 @@
+model,language,condition,estimate,ci_low,ci_high
+Claude Sonnet 3.7,DE,local,80.7018,74.4737,86.4912
+Claude Sonnet 3.7,DE,english,86.6667,80.5263,92.1930
+Claude Sonnet 3.7,FR,local,89.0351,83.4211,94.0351
+Claude Sonnet 3.7,FR,english,89.5614,83.8596,94.5614
+Claude Sonnet 3.7,IT,local,85.8772,79.5614,91.5789
+Claude Sonnet 3.7,IT,english,87.9825,82.0175,93.4211
+DeepSeek V3,DE,local,68.3333,60.5263,75.8772
+DeepSeek V3,DE,english,76.9298,69.5614,83.8596
+DeepSeek V3,FR,local,72.5439,65.2632,79.5614
+DeepSeek V3,FR,english,80.6140,73.9474,86.8421
+DeepSeek V3,IT,local,65.8772,57.9825,73.5965
+DeepSeek V3,IT,english,74.5614,67.4561,81.3158
+GPT-4o,DE,local,87.4561,81.4912,92.8070
+GPT-4o,DE,english,85.6140,79.6491,91.0526
+GPT-4o,FR,local,86.3158,80.0877,91.9298
+GPT-4o,FR,english,85.0877,78.7719,90.8772
+GPT-4o,IT,local,80.6140,73.5965,87.1930
+GPT-4o,IT,english,81.5789,74.5614,88.0702
+Llama 3.1 405B,DE,local,71.0526,64.2105,77.5439
+Llama 3.1 405B,DE,english,82.9825,76.4035,89.0351
+Llama 3.1 405B,FR,local,43.0702,36.7544,49.3860
+Llama 3.1 405B,FR,english,80.4386,73.8596,86.5789
+Llama 3.1 405B,IT,local,58.4211,51.8421,64.8246
+Llama 3.1 405B,IT,english,76.1404,69.2982,82.5439
+Llama 3.3 70B,DE,local,70.1754,62.1930,77.8070
+Llama 3.3 70B,DE,english,77.8947,70.4386,84.9123
+Llama 3.3 70B,FR,local,69.2982,61.8421,76.4912
+Llama 3.3 70B,FR,english,77.2807,69.9123,84.2105
+Llama 3.3 70B,IT,local,21.4035,15.5263,27.6316
+Llama 3.3 70B,IT,english,70.0877,61.8421,77.9825

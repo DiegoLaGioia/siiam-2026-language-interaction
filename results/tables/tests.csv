@@ -1,0 +1,11 @@
+language,hypothesis,statistic,df,p
+FR,gap equal across models (local),74.6105,4,2.41e-15
+FR,gap equal across models (english),4.4241,4,0.352
+FR,no interaction in any model,61.6569,5,5.52e-12
+FR,interaction equal across models,60.2963,4,2.51e-12
+FR,interaction equal across models except Llama 3.1 405B (post hoc),5.8967,3,0.117
+IT,gap equal across models (local),141.0391,4,1.69e-29
+IT,gap equal across models (english),6.7840,4,0.148
+IT,no interaction in any model,106.1890,5,2.62e-21
+IT,interaction equal across models,99.1299,4,1.51e-20
+IT,interaction equal across models except Llama 3.3 70B (post hoc),6.9236,3,0.0744

@@ -1,0 +1,104 @@
+{
+  "seed": 20260813,
+  "item_bootstrap_reps": 1000000,
+  "hierarchical_bootstrap_reps": 10000,
+  "llama33_it_interaction": {
+    "estimate": 40.96491228070177,
+    "ci_low": 32.19298245614034,
+    "ci_high": 49.64912280701753,
+    "delta_language": 48.684210526315795,
+    "delta_german": 7.719298245614027
+  },
+  "llama405_fr_interaction": {
+    "estimate": 25.43859649122807,
+    "ci_low": 18.77192982456137,
+    "ci_high": 32.10526315789468,
+    "delta_language": 37.368421052631575,
+    "delta_german": 11.929824561403507
+  },
+  "it_gap_english_mean": {
+    "estimate": -3.94736842105263,
+    "ci_low": -7.192982456140316,
+    "ci_high": -0.7719298245613914
+  },
+  "it_gap_both_mean": -8.526315789473685,
+  "it_gap_both_mean_no_llama33": -3.5855263157894743,
+  "tests": [
+    {
+      "language": "FR",
+      "hypothesis": "gap equal across models (local)",
+      "statistic": 74.61053109685199,
+      "df": 4,
+      "p": 2.40872657299021e-15
+    },
+    {
+      "language": "FR",
+      "hypothesis": "gap equal across models (english)",
+      "statistic": 4.4241266247086495,
+      "df": 4,
+      "p": 0.35163913803606456
+    },
+    {
+      "language": "FR",
+      "hypothesis": "no interaction in any model",
+      "statistic": 61.656902985127005,
+      "df": 5,
+      "p": 5.522297876839268e-12
+    },
+    {
+      "language": "FR",
+      "hypothesis": "interaction equal across models",
+      "statistic": 60.29634565351976,
+      "df": 4,
+      "p": 2.513318208347702e-12
+    },
+    {
+      "language": "FR",
+      "hypothesis": "interaction equal across models except Llama 3.1 405B (post hoc)",
+      "statistic": 5.896728366755944,
+      "df": 3,
+      "p": 0.1167441519466634
+    },
+    {
+      "language": "IT",
+      "hypothesis": "gap equal across models (local)",
+      "statistic": 141.03913365258697,
+      "df": 4,
+      "p": 1.6910877225366602e-29
+    },
+    {
+      "language": "IT",
+      "hypothesis": "gap equal across models (english)",
+      "statistic": 6.7839549578751654,
+      "df": 4,
+      "p": 0.14775527775469385
+    },
+    {
+      "language": "IT",
+      "hypothesis": "no interaction in any model",
+      "statistic": 106.18897401323032,
+      "df": 5,
+      "p": 2.615205995262971e-21
+    },
+    {
+      "language": "IT",
+      "hypothesis": "interaction equal across models",
+      "statistic": 99.1299326745978,
+      "df": 4,
+      "p": 1.5068094889053685e-20
+    },
+    {
+      "language": "IT",
+      "hypothesis": "interaction equal across models except Llama 3.3 70B (post hoc)",
+      "statistic": 6.923647033830543,
+      "df": 3,
+      "p": 0.074371631636645
+    }
+  ],
+  "dataset_b": {
+    "mean_gap": -1.7545454545454546,
+    "min_gap": -5.9,
+    "max_gap": 2.9,
+    "note": "rounded aggregate accuracies only: descriptive, no inferential pooling"
+  }
+}

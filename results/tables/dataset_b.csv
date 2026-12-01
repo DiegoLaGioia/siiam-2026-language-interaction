@@ -1,0 +1,12 @@
+model,it_accuracy,es_accuracy,source,gap_it_minus_es,n_items
+Llama 3.2 1B,23.7000,27.3000,Table C.9,-3.6000,622
+Qwen3 1.7B,37.0000,37.0000,Table C.9,0.0000,622
+Gemma 3 4B,49.7000,55.6000,Table C.9,-5.9000,622
+MedGemma 4B,56.5000,53.6000,Table C.9,2.9000,622
+Llama 3.1 8B,49.2000,47.9000,Table C.9,1.3000,622
+Qwen3 8B,60.1000,64.8000,Table C.9,-4.7000,622
+Gemma 3 27B,81.9000,82.2000,Table C.9,-0.3000,622
+MedGemma 27B,80.2000,84.6000,Table C.9,-4.4000,622
+Qwen3 32B,77.4000,81.1000,Table C.9,-3.7000,622
+Llama 3.3 70B,74.0000,77.0000,Table C.9,-3.0000,622
+GPT-4o,89.6000,87.5000,Table 4 minus published delta,2.1000,622

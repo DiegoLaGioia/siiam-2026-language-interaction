@@ -1,0 +1,6 @@
+model,quantity,estimate,ci_low,ci_high
+Claude Sonnet 3.7,IT interaction minus FR interaction (post hoc),1.5789,-2.4561,5.7895
+DeepSeek V3,IT interaction minus FR interaction (post hoc),0.6140,-4.0351,5.2632
+GPT-4o,IT interaction minus FR interaction (post hoc),2.1930,-0.4386,5.0000
+Llama 3.1 405B,IT interaction minus FR interaction (post hoc),-19.6491,-27.1930,-12.1930
+Llama 3.3 70B,IT interaction minus FR interaction (post hoc),40.7018,32.1930,49.0351

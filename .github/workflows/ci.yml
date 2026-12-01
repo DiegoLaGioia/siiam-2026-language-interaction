@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run pytest -q
+      - name: Regenerate results
+        run: uv run siiam --out /tmp/results
+      - name: Compare with the committed tables
+        run: uv run python tests/compare_results.py results/tables /tmp/results/tables
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: /tmp/results

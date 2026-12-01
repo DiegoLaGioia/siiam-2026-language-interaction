@@ -1,0 +1,17 @@
+subset,quantity,estimate,ci_low,ci_high
+all five models,"FR-DE gap, local",-3.4912,-6.2456,-0.6842
+all five models,"FR-DE gap, english",0.5789,-2.2632,3.4912
+all five models,"FR-DE gap, both conditions",-1.4561,-4.0614,1.1930
+all five models,FR interaction,4.0702,1.9298,6.1579
+all five models,"IT-DE gap, local",-13.1053,-16.3158,-9.9298
+all five models,"IT-DE gap, english",-3.9474,-7.1930,-0.7719
+all five models,"IT-DE gap, both conditions",-8.5263,-11.4912,-5.6140
+all five models,IT interaction,9.1579,6.6140,11.6842
+excluding Llama 3.3 70B,"FR-DE gap, local",-4.1447,-6.9956,-1.2281
+excluding Llama 3.3 70B,"FR-DE gap, english",0.8772,-1.8860,3.6842
+excluding Llama 3.3 70B,"FR-DE gap, both conditions",-1.6338,-4.1886,0.9759
+excluding Llama 3.3 70B,FR interaction,5.0219,2.6754,7.3465
+excluding Llama 3.3 70B,"IT-DE gap, local",-4.1886,-7.7193,-0.7456
+excluding Llama 3.3 70B,"IT-DE gap, english",-2.9825,-6.2939,0.2632
+excluding Llama 3.3 70B,"IT-DE gap, both conditions",-3.5855,-6.7873,-0.4715
+excluding Llama 3.3 70B,IT interaction,1.2061,-1.1623,3.5965

@@ -1,0 +1,11 @@
+model,condition,item_sd,items_for_5pp,items_for_3pp
+Claude Sonnet 3.7,local,30.1979,141,390
+Claude Sonnet 3.7,english,28.1121,122,338
+DeepSeek V3,local,30.3537,142,394
+DeepSeek V3,english,26.2157,106,294
+GPT-4o,local,24.1791,90,250
+GPT-4o,english,23.6388,86,239
+Llama 3.1 405B,local,39.9569,246,682
+Llama 3.1 405B,english,36.7319,208,576
+Llama 3.3 70B,local,44.9216,311,862
+Llama 3.3 70B,english,39.3027,238,660
