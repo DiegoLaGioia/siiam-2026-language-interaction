@@ -18,7 +18,7 @@ MARK = {"DE": "o", "IT": "s", "FR": "^"}
 LABELS = list(MODEL_LABELS.values())
 TEXT = {
     "it": {
-        "pair": {"IT": "italiano − tedesco", "FR": "francese − tedesco"},
+        "pair": {"IT": "italiano vs tedesco", "FR": "francese vs tedesco"},
         "questions": {"DE": "quesiti in tedesco", "IT": "in italiano", "FR": "in francese"},
         "change": "Variazione (punti percentuali)",
         "ticks": ["Locali", "Inglesi"],

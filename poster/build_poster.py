@@ -115,13 +115,13 @@ def qr_image():
 # the same values as they must read on the slide; text boxes are typed separately from the tables
 ON_SLIDE = (
     "divario da −48,8 a −7,8; variazione +41,0 (IC 95% da 32,2 a 49,6)",
-    "in italiano sale di 48,7 punti, in tedesco di 7,7",
+    "L’italiano sale di 48,7 punti, il tedesco di 7,7",
     "divario da −28,0 a −2,5; variazione +25,4 (da 18,8 a 32,1)",
     "Il francese sale di 37,4 punti, il tedesco di 11,9",
     "da −5,4 a +5,8 punti",
     "χ²(4) = 99 (italiano) e 60 (francese), entrambi p < 0,001",
-    "divari italiano − spagnolo da −5,9 a +2,9 punti",
-    "in media −3,9 punti sui cinque modelli (da −7,2 a −0,8); "
+    "divari fra italiano e spagnolo da −5,9 a +2,9 punti",
+    "in media −3,9 punti (da −7,2 a −0,8); "
     "per Llama 3.3 è −7,8 (da −15,1 a −0,7)",
     "da +8,3 a +2,9 (variazione −5,4; da −9,4 a −1,3)",
 )
@@ -155,44 +155,44 @@ def main(template, out):
     L, R, W, B = 2, 36, 32, 28
     section(s, L, 21.6, W, 9.6, "INTRODUZIONE", False)
     text(s, L + 0.8, 23.9, W - 1.6, 7, [
-        "Su quesiti medici paralleli, Strasser et al. [1] riportano un’accuratezza minore in "
-        "italiano che in tedesco (OR 0,64) e risultati migliori con istruzioni in inglese "
-        "(OR 1,81). Mostrano già la bassa accuratezza dei Llama sui quesiti in francese e in "
-        "italiano con istruzioni nella lingua del quesito (loro Fig. 3)."], B)
+        "Su quesiti medici paralleli, Strasser et al. [1] trovano un’accuratezza più bassa in "
+        "italiano che in tedesco (OR 0,64) e più alta con istruzioni in inglese (OR 1,81). La "
+        "loro Fig. 3 mostra già che i Llama vanno male in francese e in italiano quando le "
+        "istruzioni sono nella lingua del quesito."], B)
     section(s, L, 31.8, W, 7.1, "OBIETTIVI", True)
     text(s, L + 0.8, 34.1, W - 1.6, 4.6, [
-        "Quantificare come cambia, sugli stessi quesiti, il divario di accuratezza rispetto al "
-        "tedesco quando le istruzioni passano all’inglese, e confrontare questa variazione fra "
-        "modelli."], B)
+        "Misurare, quesito per quesito, quanto cambia il divario rispetto al tedesco quando le "
+        "istruzioni passano all’inglese, e se il cambiamento è diverso fra modelli."], B)
     section(s, R, 21.6, W, 17.3, "METODOLOGIA", True)
     text(s, R + 0.8, 23.8, W - 1.6, 15, [
         [("b", "Dataset A [1]: "), "114 quesiti svizzeri di esercitazione a scelta multipla, solo "
          "testo, in versioni professionali tedesca, francese e italiana; 5 modelli; 10 "
          "ripetizioni per quesito, lingua e istruzioni."],
-        [("b", "Divario: "), "accuratezza nella lingua − accuratezza in tedesco, stessi quesiti."],
-        [("b", "Variazione: "), "divario con istruzioni in inglese − divario con istruzioni nella "
-         "lingua del quesito. Anche il tedesco passa a istruzioni in inglese."],
-        [("b", "Inferenza: "), "l’unità è il quesito; bootstrap degli stessi quesiti per tutti i "
-         "modelli e le condizioni (1.000.000 di ricampionamenti): IC 95% individuali e, per ogni "
-         "lingua, un test di Wald di uguaglianza fra le cinque variazioni."],
-        [("b", "Dataset B [2]: "), "MedExpQA, 622 quesiti, 11 modelli; istruzioni in "
+        [("b", "Divario: "), "accuratezza nella lingua meno accuratezza in tedesco, sugli stessi "
+         "quesiti."],
+        [("b", "Variazione: "), "divario con istruzioni in inglese meno divario con istruzioni "
+         "nella lingua del quesito. Anche il tedesco passa all’inglese."],
+        [("b", "Inferenza: "), "l’unità è il quesito. Un solo bootstrap ricampiona gli stessi "
+         "quesiti per tutti i modelli e le condizioni (1.000.000 di volte). IC 95% individuali; "
+         "per ogni lingua, un test di Wald verifica se le cinque variazioni sono uguali."],
+        [("b", "Dataset B [2]: "), "MedExpQA, 622 quesiti, 11 modelli; istruzioni sempre in "
          "inglese, due esempi con la sola risposta; solo punteggi aggregati."]], 26, gap=4)
 
     section(s, L, 39.6, 66, 34.8, "RISULTATI", False)
-    text(s, L + 1, 41.9, 64, 3.4, [[("b", "I due svantaggi iniziali più ampi rispetto al tedesco "
-         "si riducono di più con istruzioni in inglese:")], [("b", "italiano di 41 punti "
+    text(s, L + 1, 41.9, 64, 3.4, [[("b", "Con istruzioni in inglese si riducono di più i due "
+         "svantaggi più ampi rispetto al tedesco:")], [("b", "italiano di 41 punti "
          "percentuali (Llama 3.3), francese di 25 (Llama 3.1)")]], 36, PP_ALIGN.CENTER, 0)
     s.shapes.add_picture(str(FIGURES / "change_it.png"), Cm(L + 0.8), Cm(46.5), Cm(39), Cm(12.9))
     text(s, 43, 45.5, 24.2, 15.5, [
         [("b", "Llama 3.3 70B, italiano: "), "divario da −48,8 a −7,8; variazione +41,0 (IC 95% "
-         "da 32,2 a 49,6). L’accuratezza in italiano sale di 48,7 punti, in tedesco di 7,7."],
+         "da 32,2 a 49,6). L’italiano sale di 48,7 punti, il tedesco di 7,7."],
         [("b", "Llama 3.1 405B, francese: "), "divario da −28,0 a −2,5; variazione +25,4 (da 18,8 "
          "a 32,1). Il francese sale di 37,4 punti, il tedesco di 11,9."],
         [("b", "Altre otto variazioni: "), "da −5,4 a +5,8 punti."],
         [("b", "Le variazioni differiscono fra modelli: "), "χ²(4) = 99 (italiano) e 60 "
          "(francese), entrambi p < 0,001."],
-        [("b", "Dataset B: "), "divari italiano − spagnolo da −5,9 a +2,9 punti; solo "
-         "descrittivo, non può verificare la variazione."]], 27, gap=5)
+        [("b", "Dataset B: "), "divari fra italiano e spagnolo da −5,9 a +2,9 punti. Solo "
+         "descrittivo: non può verificare la variazione."]], 27, gap=5)
     for y, w, label in (
         (45.3, 39.5, "Variazione del divario con istruzioni in inglese (Dataset A, IC 95% "
          "individuali)"),
@@ -204,21 +204,21 @@ def main(template, out):
 
     section(s, L, 75.1, W, 14.6, "DISCUSSIONE DEI RISULTATI", False)
     text(s, L + 0.8, 77.3, W - 1.6, 12.3, [
-        [("b", "Un divario resta. "), "Con istruzioni in inglese il divario italiano − tedesco è "
-         "in media −3,9 punti sui cinque modelli (da −7,2 a −0,8); per Llama 3.3 è −7,8 (da −15,1 "
-         "a −0,7). Il vantaggio del francese in Claude scende da +8,3 a +2,9 (variazione −5,4; da "
-         "−9,4 a −1,3)."],
+        [("b", "Un divario resta. "), "Con istruzioni in inglese il divario fra italiano e "
+         "tedesco è in media −3,9 punti (da −7,2 a −0,8); per Llama 3.3 è −7,8 (da −15,1 a −0,7). "
+         "In Claude il vantaggio del francese scende da +8,3 a +2,9 (variazione −5,4; da −9,4 a "
+         "−1,3)."],
         [("b", "Meccanismo ignoto. "), "Le istruzioni chiedevano solo la lettera o le lettere. "
-         "Per le risposte singole serviva la lettera esatta, eliminati gli spazi esterni e tutto "
-         "dal primo trattino in poi. Sono pubblici solo i punteggi: il ruolo del formato non è "
-         "misurabile."],
-        [("b", "Limiti. "), "Variazione misurata su un solo benchmark e cinque modelli; una sola "
+         "Per le risposte singole serviva la lettera esatta, tolti gli spazi esterni e tutto "
+         "quello che segue il primo trattino. Sono pubblici solo i punteggi, quindi il ruolo "
+         "del formato non si può misurare."],
+        [("b", "Limiti. "), "Un solo benchmark per la variazione, cinque modelli, una "
          "formulazione del prompt per lingua."]], 25, gap=4)
     section(s, R, 75.1, W, 7.9, "CONCLUSIONI", True)
     text(s, R + 0.8, 77.2, W - 1.6, 5.8, [
-        "In questo benchmark il divario misurato per l’italiano dipende dal modello e dalla "
-        "lingua delle istruzioni.",
-        [("b", "Per una valutazione locale, provare entrambe le versioni delle istruzioni "
+        "In questo benchmark il divario dell’italiano dipende dal modello e dalla lingua "
+        "delle istruzioni.",
+        [("b", "Per una valutazione locale: provare entrambe le versioni delle istruzioni "
          "e controllare come vengono corrette le risposte.")]], 28, gap=5)
     section(s, R, 83.6, W, 6.1, "BIBLIOGRAFIA", False)
     text(s, R + 0.6, 85.8, 26.5, 3.7, [
@@ -226,10 +226,10 @@ def main(template, out):
         "[2] Ferrazzi P et al. arXiv:2512.05658v2, 2026",
         "QR: codice, tabelle e correzioni all’abstract"], 22, gap=3)
     s.shapes.add_picture(qr_image(), Cm(R + W - 4.3), Cm(85.55), Cm(4.1), Cm(4.1))
-    text(s, L, 89.9, 66, 2.6, [[("b", "Disclosure: "), "nessun conflitto di interessi. IA "
-         "per codice e testi: Claude, Codex. Aggiunti dopo l’abstract: variazioni "
-         "in francese, ricampionamento congiunto, test di Wald. In A, per "
-         "IT−DE con istruzioni in inglese: media dei 5 modelli al posto della stima "
+    text(s, L, 89.9, 66, 2.6, [[("b", "Disclosure: "), "nessun conflitto di interessi. Codice "
+         "e testi con l’aiuto di Claude e Codex. Aggiunti dopo l’abstract: variazioni "
+         "in francese, ricampionamento congiunto, test di Wald; in A, per il divario "
+         "dell’italiano con istruzioni in inglese, media dei 5 modelli invece della stima "
          "combinata. Ritirati: stima combinata di B, confronto per tipo di risposta, conclusioni "
          "su omogeneità e meccanismo, indicazione di circa 125 quesiti."]], 20, gap=0)
     # vendor leftovers of the template: hidden in print, present in the file
