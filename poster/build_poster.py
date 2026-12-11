@@ -227,7 +227,7 @@ def main(template, out):
         "QR: codice, tabelle e correzioni all’abstract"], 22, gap=3)
     s.shapes.add_picture(qr_image(), Cm(R + W - 4.3), Cm(85.55), Cm(4.1), Cm(4.1))
     text(s, L, 89.9, 66, 2.6, [[("b", "Disclosure: "), "nessun conflitto di interessi. Codice "
-         "scritto con l’aiuto di LLMs. Aggiunti dopo l’abstract: variazioni "
+         "scritto con l’aiuto di LLM. Aggiunti dopo l’abstract: variazioni "
          "in francese, ricampionamento congiunto, test di Wald; in A, per il divario "
          "dell’italiano con istruzioni in inglese, media dei 5 modelli invece della stima "
          "combinata. Ritirati: stima combinata di B, confronto per tipo di risposta, conclusioni "
