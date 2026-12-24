@@ -1,4 +1,7 @@
-"""Compare two folders of result tables: text exactly, numbers within rounding."""
+"""Compare two folders of result tables: text exactly, numbers within rounding.
+
+Usage: python tests/compare_results.py OLD NEW
+"""
 
 import sys
 from pathlib import Path

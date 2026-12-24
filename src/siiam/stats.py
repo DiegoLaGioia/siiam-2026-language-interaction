@@ -17,13 +17,30 @@ def item_weights(rng: np.random.Generator, n_items: int, reps: int) -> np.ndarra
 
 
 def ci(samples: np.ndarray, level: float = 0.95) -> tuple[np.ndarray, np.ndarray]:
+    """Central percentile interval of bootstrap samples along the first axis.
+
+    Returns:
+        The lower and upper bounds, each with the shape of one bootstrap sample.
+    """
     alpha = (1 - level) / 2
     lo, hi = np.quantile(samples, [alpha, 1 - alpha], axis=0)
     return lo, hi
 
 
 def wald(estimate: np.ndarray, boot: np.ndarray, contrast: np.ndarray | None = None) -> dict:
-    """Wald test of ``contrast @ estimate == 0`` with the bootstrap covariance."""
+    """Wald test of ``contrast @ estimate == 0`` with the bootstrap covariance.
+
+    Args:
+        estimate: Point estimates, shape ``(k,)``.
+        boot: Bootstrap samples of the same quantities, shape ``(reps, k)``.
+        contrast: Contrast matrix with ``k`` columns; the identity when omitted.
+
+    Returns:
+        The statistic, its degrees of freedom and the chi-square p-value.
+
+    Raises:
+        ValueError: If the covariance of the contrasts is singular.
+    """
     c = np.eye(len(estimate)) if contrast is None else contrast
     v = c @ estimate
     cov = c @ np.cov(boot, rowvar=False) @ c.T

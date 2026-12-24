@@ -48,6 +48,17 @@ class DatasetA:
 
 
 def load_dataset_a(path: Path = RAW_A) -> DatasetA:
+    """Read Dataset A, check its structure and arrange it as item-level arrays.
+
+    Args:
+        path: Item-level scores, one row per item, model, run and instruction condition.
+
+    Returns:
+        The validated dataset, with items in the order of their sorted ``Unique ID``.
+
+    Raises:
+        ValueError: If any structural check fails; the message lists all the failed ones.
+    """
     df = pd.read_csv(path)
     required = {
         "Unique ID",
@@ -124,6 +135,10 @@ DATASET_B = (
 
 
 def load_dataset_b() -> pd.DataFrame:
+    """Return the MedExpQA accuracies with the Italian minus Spanish gap, in percentage points.
+
+    Descriptive only: these are rounded aggregates over 622 items, without item-level scores.
+    """
     out = pd.DataFrame(DATASET_B, columns=["model", "it_accuracy", "es_accuracy", "source"])
     out["gap_it_minus_es"] = (out["it_accuracy"] - out["es_accuracy"]).round(1)
     out["n_items"] = 622

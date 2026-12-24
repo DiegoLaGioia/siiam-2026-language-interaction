@@ -48,6 +48,7 @@ plt.rcParams.update(
 
 
 def num(x: float, lang: str, sign: bool = False) -> str:
+    """Format a number with one decimal and a true minus sign; decimal comma in Italian."""
     out = f"{x:{'+' if sign else ''}.1f}".replace("-", "−")
     return out.replace(".", ",") if lang == "it" else out
 
@@ -125,6 +126,7 @@ def accuracy(cells: pd.DataFrame, path: Path, lang: str, w: float = 64, h: float
 
 
 def draw_all(tables: dict[str, pd.DataFrame], out: Path, lang: str) -> None:
+    """Write both figures for one language (``it`` or ``en``) as 300 dpi PNG files in ``out``."""
     out.mkdir(parents=True, exist_ok=True)
     change(tables["interactions"], out / f"change_{lang}.png", lang)
     accuracy(tables["cell_accuracy"], out / f"accuracy_{lang}.png", lang)
