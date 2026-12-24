@@ -24,6 +24,13 @@ BLACK, WHITE, GREY = RGBColor(0, 0, 0), RGBColor(255, 255, 255), RGBColor(0xEC, 
 
 
 def check_numbers():
+    """Check that the numbers printed on the poster match the result tables.
+
+    Printed values are typed here by hand and compared at the precision shown on the poster.
+
+    Raises:
+        AssertionError: If a value, a count or the headline claim no longer holds.
+    """
     inter = pd.read_csv(TABLES / "interactions.csv").set_index(["model", "language"])
     gaps = pd.read_csv(TABLES / "gaps.csv").set_index(["model", "language", "condition"])
     cells = pd.read_csv(TABLES / "cell_accuracy.csv").set_index(["model", "language", "condition"])
@@ -67,7 +74,20 @@ def check_numbers():
 
 
 def text(slide, x, y, w, h, paras, size, align=PP_ALIGN.LEFT, gap=8, name=None):
-    """paras: strings or lists of runs; a run is text or ("b", text) for bold."""
+    """Add a text box to the slide, in black Arial.
+
+    Args:
+        slide: Slide to draw on.
+        x: Left edge, in cm.
+        y: Top edge, in cm.
+        w: Width, in cm.
+        h: Height, in cm.
+        paras: Strings or lists of runs; a run is text or ``("b", text)`` for bold.
+        size: Font size, in points.
+        align: Paragraph alignment.
+        gap: Space after each paragraph, in points.
+        name: Optional shape name.
+    """
     box = slide.shapes.add_textbox(Cm(x), Cm(y), Cm(w), Cm(h))
     if name:
         box.name = name
@@ -85,6 +105,7 @@ def text(slide, x, y, w, h, paras, size, align=PP_ALIGN.LEFT, gap=8, name=None):
 
 
 def section(slide, x, y, w, h, heading, grey):
+    """Draw a poster panel: a bordered box (cm) with a black heading bar, grey or white inside."""
     body = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Cm(x), Cm(y), Cm(w), Cm(h))
     body.fill.solid()
     body.fill.fore_color.rgb = GREY if grey else WHITE
@@ -104,6 +125,7 @@ def section(slide, x, y, w, h, heading, grey):
 
 
 def qr_image():
+    """Write the QR code of the repository URL to a temporary PNG and return its path."""
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=40, border=4)
     q.add_data(URL)
     q.make(fit=True)
@@ -128,6 +150,13 @@ ON_SLIDE = (
 
 
 def check_slide(slide):
+    """Check that every sentence of ``ON_SLIDE`` appears on the finished slide.
+
+    Whitespace is normalised first, because a sentence may be split across text runs.
+
+    Raises:
+        AssertionError: If a sentence is missing.
+    """
     words = " ".join(
         r.text for sh in slide.shapes if sh.has_text_frame
         for para in sh.text_frame.paragraphs for r in para.runs
@@ -139,6 +168,15 @@ def check_slide(slide):
 
 
 def main(template, out):
+    """Build the poster from the official template and save it.
+
+    The printed numbers are checked before drawing and the sentences after, so a failed check
+    leaves no output file.
+
+    Args:
+        template: Path of the official PowerPoint template.
+        out: Path of the poster to write.
+    """
     check_numbers()
     prs = Presentation(template)
     s = prs.slides[0]

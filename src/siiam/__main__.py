@@ -15,6 +15,10 @@ WITHDRAWN = {"answer_type", "multiple_response_items", "legacy_fixed_effect", "s
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Run the analysis and write tables, ``summary.json`` and figures under ``--out``.
+
+    Analyses of the abstract later withdrawn or replaced go to ``tables/withdrawn``.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "results")
     parser.add_argument("--reps", type=int, default=1_000_000, help="item bootstrap repetitions")

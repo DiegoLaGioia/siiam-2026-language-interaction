@@ -4,11 +4,10 @@ Index convention for ``DatasetA.cube`` and every derived array:
 model ``m`` in ``MODELS``, language ``l`` in ``LANGS`` (DE, FR, IT), condition ``c`` in
 ``CONDITIONS`` (local, english). Accuracies and gaps are in percentage points.
 
-Definitions
------------
-gap[m, l, c] = acc[m, l, c] - acc[m, DE, c]                 (l = FR or IT)
-did[m, l]    = gap[m, l, english] - gap[m, l, local]
-             = Δ_l - Δ_DE, with Δ_x = acc[m, x, english] - acc[m, x, local]
+Definitions:
+    gap[m, l, c] = acc[m, l, c] - acc[m, DE, c]                 (l = FR or IT)
+    did[m, l]    = gap[m, l, english] - gap[m, l, local]
+                 = Δ_l - Δ_DE, with Δ_x = acc[m, x, english] - acc[m, x, local]
 
 In the local condition each language gets instructions in its own language, so the
 German reference itself moves between conditions; the decomposition reports Δ_l and
@@ -36,6 +35,8 @@ COLLAPSES = (("llama33-70b", "IT"), ("llama31-405b", "FR"))
 
 @dataclass
 class Results:
+    """Result tables by name, plus the headline numbers written to ``summary.json``."""
+
     tables: dict[str, pd.DataFrame] = field(default_factory=dict)
     summary: dict = field(default_factory=dict)
 
@@ -46,11 +47,13 @@ def _gap(acc: np.ndarray) -> np.ndarray:
 
 
 def _did(acc: np.ndarray) -> np.ndarray:
+    """Change in the gap versus German when switching from local to English instructions."""
     gap = _gap(acc)
     return gap[..., ENGLISH] - gap[..., LOCAL]
 
 
 def _row_ci(est: float, boot: np.ndarray) -> dict:
+    """Point estimate with its 95% percentile interval, as columns of a result row."""
     lo, hi = stats.ci(boot)
     return {"estimate": float(est), "ci_low": float(lo), "ci_high": float(hi)}
 
@@ -58,6 +61,20 @@ def _row_ci(est: float, boot: np.ndarray) -> dict:
 def run(
     data: DatasetA, reps: int = 1_000_000, hier_reps: int = 10_000, seed: int = SEED
 ) -> Results:
+    """Compute every table and the summary from Dataset A and the aggregates of Dataset B.
+
+    One set of item weights is shared by all models, languages and conditions, so contrasts
+    between them keep the covariance due to answering the same items.
+
+    Args:
+        data: Validated Dataset A.
+        reps: Item bootstrap repetitions.
+        hier_reps: Repetitions of the hierarchical bootstrap, a sensitivity analysis.
+        seed: Seed of the single random generator used by all resampling steps.
+
+    Returns:
+        The tables and the summary; estimates and intervals are in percentage points.
+    """
     rng = np.random.default_rng(seed)
     res = Results()
 
